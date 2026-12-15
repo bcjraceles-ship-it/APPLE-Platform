@@ -450,7 +450,7 @@ a:focus-visible {
 }
 
 .hero-logo-disc {
-  width: clamp(180px, 22vw, 270px);
+  width: clamp(170px, 20vw, 240px);
   aspect-ratio: 1;
 
   position: relative;
@@ -494,7 +494,9 @@ a:focus-visible {
   font-weight: 700;
   white-space: nowrap;
 
-  animation: chip-float 6s ease-in-out infinite;
+  pointer-events: none;
+
+  animation: chip-cycle 12s ease-in-out infinite;
 }
 
 .topic-chip .dot {
@@ -506,38 +508,27 @@ a:focus-visible {
   border-radius: 50%;
 }
 
-.chip-1 {
-  top: 14%;
-  left: 6%;
-}
+.chip-1 { top: 10%;    left: 3%;   animation-delay: 0s; }
+.chip-2 { top: 5%;     right: 2%;  animation-delay: -6s; }
+.chip-3 { top: 32%;    left: 0;    animation-delay: -3s; }
+.chip-4 { top: 36%;    right: 0;   animation-delay: -9s; }
+.chip-5 { bottom: 13%; left: 2%;   animation-delay: -7.5s; }
+.chip-6 { bottom: 8%;  right: 4%;  animation-delay: -1.5s; }
+.chip-7 { bottom: 30%; right: 0;   animation-delay: -10.5s; }
+.chip-8 { bottom: 30%; left: 0;    animation-delay: -4.5s; }
 
-.chip-2 {
-  top: 14%;
-  right: 2%;
-  animation-delay: -1.5s;
-}
-
-.chip-3 {
-  bottom: 14%;
-  left: 0;
-  animation-delay: -3s;
-}
-
-.chip-4 {
-  bottom: 14%;
-  right: 6%;
-  animation-delay: -4.5s;
-}
-
-.chip-2 .dot {
+.chip-2 .dot,
+.chip-7 .dot {
   background: var(--gold);
 }
 
-.chip-3 .dot {
+.chip-3 .dot,
+.chip-5 .dot {
   background: var(--teal);
 }
 
-.chip-4 .dot {
+.chip-4 .dot,
+.chip-6 .dot {
   background: var(--violet);
 }
 
@@ -555,19 +546,35 @@ a:focus-visible {
 }
 
 .sparkle-2 {
-  right: 20%;
-  bottom: 8%;
+  left: 46%;
+  bottom: 3%;
   font-size: 19px;
 }
 
-@keyframes chip-float {
-  0%,
-  100% {
-    transform: translateY(0);
+@keyframes chip-cycle {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
   }
 
-  50% {
-    transform: translateY(-8px);
+  8% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  40% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1);
+  }
+
+  48% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.95);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.95);
   }
 }
 
@@ -1156,25 +1163,14 @@ a:focus-visible {
     font-size: 11px;
   }
 
-  .chip-1 {
-    top: 8%;
-    left: 0;
-  }
-
-  .chip-2 {
-    top: 20%;
-    right: 0;
-  }
-
-  .chip-3 {
-    bottom: 20%;
-    left: 0;
-  }
-
-  .chip-4 {
-    bottom: 8%;
-    right: 0;
-  }
+  .chip-1 { top: 2%;     right: auto; bottom: auto; left: 0; }
+  .chip-2 { top: 10%;    right: 0;    bottom: auto; left: auto; }
+  .chip-7 { top: 22%;    right: auto; bottom: auto; left: 0; }
+  .chip-4 { top: 22%;    right: 0;    bottom: auto; left: auto; }
+  .chip-8 { top: auto;   right: auto; bottom: 22%;  left: 0; }
+  .chip-3 { top: auto;   right: 0;    bottom: 22%;  left: auto; }
+  .chip-5 { top: auto;   right: auto; bottom: 2%;   left: 0; }
+  .chip-6 { top: auto;   right: 0;    bottom: 10%;  left: auto; }
 
   .about-section {
     gap: 35px;
@@ -1343,25 +1339,14 @@ a:focus-visible {
     font-size: 11px;
   }
 
-  .chip-1 {
-    top: 6%;
-    left: 0;
-  }
-
-  .chip-2 {
-    top: 18%;
-    right: 0;
-  }
-
-  .chip-3 {
-    bottom: 18%;
-    left: 0;
-  }
-
-  .chip-4 {
-    bottom: 6%;
-    right: 0;
-  }
+  .chip-1 { top: 2%;     right: auto; bottom: auto; left: 0; }
+  .chip-2 { top: 10%;    right: 0;    bottom: auto; left: auto; }
+  .chip-7 { top: 22%;    right: auto; bottom: auto; left: 0; }
+  .chip-4 { top: 22%;    right: 0;    bottom: auto; left: auto; }
+  .chip-8 { top: auto;   right: auto; bottom: 22%;  left: 0; }
+  .chip-3 { top: auto;   right: 0;    bottom: 22%;  left: auto; }
+  .chip-5 { top: auto;   right: auto; bottom: 2%;   left: 0; }
+  .chip-6 { top: auto;   right: 0;    bottom: 10%;  left: auto; }
 
   .trust-strip {
     min-height: auto;
@@ -1530,6 +1515,10 @@ a:focus-visible {
   .ring-inner {
     width: 225px;
     height: 225px;
+  }
+
+  .hero-logo-disc {
+    width: 150px;
   }
 
   .topic-chip {
