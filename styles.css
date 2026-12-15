@@ -1,4 +1,3 @@
-
 /* =========================================================
    APPLE — AFFILIATED PHILIPPINE PUBLIC LIBRARIES'
    E-LEARNING PLATFORM
@@ -364,7 +363,7 @@ a:focus-visible {
   flex-wrap: wrap;
   gap: 25px;
 
-  margin-top: 90px !important;
+  margin-top: 44px;
 }
 
 .btn-primary {
@@ -412,7 +411,7 @@ a:focus-visible {
 }
 
 
-/* 6. HERO ILLUSTRATION
+/* 6. HERO LOGO WITH LEARNING TOPICS
    ========================================================= */
 
 .hero-art {
@@ -427,277 +426,149 @@ a:focus-visible {
   z-index: 2;
 }
 
-.art-orbit {
+.hero-ring {
   position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 50%;
   pointer-events: none;
 }
 
-.orbit-one {
+.ring-outer {
   width: 420px;
   height: 420px;
 }
 
-.orbit-two {
+.ring-inner {
   width: 320px;
   height: 320px;
   border-style: dashed;
   opacity: 0.7;
 }
 
-.art-card {
-  position: absolute;
-  border-radius: 15px;
-}
+.hero-logo-disc {
+  width: clamp(180px, 22vw, 270px);
+  aspect-ratio: 1;
 
-.card-back {
-  width: 330px;
-  height: 245px;
+  position: relative;
+  z-index: 2;
 
-  top: 105px;
-  left: 50%;
+  display: grid;
+  place-items: center;
 
-  transform: translateX(-44%) rotate(8deg);
-
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(5px);
-
-  padding: 35px;
-}
-
-.mini-lines {
-  width: 65%;
-  height: 8px;
-  margin-bottom: 14px;
-
-  background: rgba(255, 255, 255, 0.35);
-  border-radius: 10px;
-}
-
-.mini-lines.short {
-  width: 42%;
-}
-
-.mini-pill {
-  width: 75px;
-  height: 22px;
-  margin-top: 40px;
-
-  background: rgba(255, 255, 255, 0.22);
-  border-radius: 20px;
-}
-
-.card-main {
-  width: 345px;
-  min-height: 310px;
-
-  top: 70px;
-  left: 50%;
-
-  transform: translateX(-50%);
-
-  padding: 25px 27px;
-
-  background: rgba(255, 255, 255, 0.97);
-  color: var(--navy);
-
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 25px 65px rgba(0, 19, 58, 0.28);
-}
-
-.art-card-top {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.art-logo {
-  width: 29px;
-  height: 29px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  color: var(--white);
-  background: linear-gradient(135deg, var(--royal-blue), var(--violet));
-
-  border-radius: 8px;
-
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 800;
-}
-
-.art-label {
-  color: #64758E;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1.1px;
-}
-
-.art-dots {
-  margin-left: auto;
-  color: #A3AEC0;
-  letter-spacing: 2px;
-}
-
-.art-title {
-  margin-top: 30px;
-
-  font-family: var(--font-heading);
-  font-size: 25px;
-  line-height: 1.3;
-  font-weight: 800;
-  letter-spacing: -0.8px;
-}
-
-.art-subtitle {
-  margin-top: 7px;
-  color: #7C8BA0;
-  font-size: 11px;
-}
-
-.progress-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  margin-top: 32px;
-
-  color: #78869A;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.6px;
-}
-
-.progress-label b {
-  color: var(--royal-blue);
-  font-size: 12px;
-}
-
-.progress-track {
-  height: 7px;
-  margin-top: 10px;
-
-  background: #E8EDF5;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.progress-track i {
-  display: block;
-  width: 75%;
-  height: 100%;
-
-  background: linear-gradient(
-    90deg,
-    var(--royal-blue),
-    var(--violet)
-  );
-
-  border-radius: 20px;
-}
-
-.art-bottom {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-
-  margin-top: 27px;
-
-  color: #738198;
-  font-size: 10px;
-  font-weight: 600;
-}
-
-.avatar-stack {
-  display: flex;
-  align-items: center;
-}
-
-.avatar-stack i {
-  width: 25px;
-  height: 25px;
-  margin-left: -5px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  color: var(--white);
-  background: var(--royal-blue);
-
-  border: 2px solid var(--white);
+  background: rgba(255, 255, 255, 0.96);
   border-radius: 50%;
 
-  font-size: 7px;
-  font-style: normal;
-  font-weight: 800;
+  box-shadow:
+    0 30px 80px rgba(5, 20, 70, 0.35),
+    0 0 0 18px rgba(255, 255, 255, 0.12);
 }
 
-.avatar-stack i:first-child {
-  margin-left: 0;
-  background: var(--violet);
+.hero-logo-disc img {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+  display: block;
 }
 
-.avatar-stack i:last-child {
-  background: var(--teal);
-}
-
-.floating-tag {
+.topic-chip {
   position: absolute;
   z-index: 3;
 
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 
-  padding: 12px 16px;
+  padding: 10px 16px;
 
   color: var(--navy);
   background: var(--white);
 
-  border-radius: 8px;
-  box-shadow: 0 12px 35px rgba(0, 20, 55, 0.20);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(5, 20, 70, 0.25);
 
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
+
+  animation: chip-float 6s ease-in-out infinite;
 }
 
-.floating-tag span {
-  color: var(--violet);
-  font-size: 15px;
+.topic-chip .dot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+
+  background: var(--royal-blue);
+  border-radius: 50%;
 }
 
-.tag-top {
-  top: 48px;
-  right: -5px;
+.chip-1 {
+  top: 14%;
+  left: 6%;
 }
 
-.tag-bottom {
-  bottom: 48px;
-  left: -10px;
+.chip-2 {
+  top: 14%;
+  right: 2%;
+  animation-delay: -1.5s;
 }
 
-.art-spark {
+.chip-3 {
+  bottom: 14%;
+  left: 0;
+  animation-delay: -3s;
+}
+
+.chip-4 {
+  bottom: 14%;
+  right: 6%;
+  animation-delay: -4.5s;
+}
+
+.chip-2 .dot {
+  background: var(--gold);
+}
+
+.chip-3 .dot {
+  background: var(--teal);
+}
+
+.chip-4 .dot {
+  background: var(--violet);
+}
+
+.hero-sparkle {
   position: absolute;
+  z-index: 1;
+
   color: #D4D0FF;
   font-size: 25px;
 }
 
-.spark-one {
-  top: 35px;
-  left: 18%;
+.sparkle-1 {
+  top: 6%;
+  left: 50%;
 }
 
-.spark-two {
-  right: 13%;
-  bottom: 50px;
+.sparkle-2 {
+  right: 20%;
+  bottom: 8%;
   font-size: 19px;
+}
+
+@keyframes chip-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 
@@ -1266,16 +1137,43 @@ a:focus-visible {
   }
 
   .hero-art {
-    height: 390px;
-    transform: scale(0.78);
+    height: 400px;
+    transform: none;
   }
 
-  .tag-top {
-    right: -30px;
+  .ring-outer {
+    width: 340px;
+    height: 340px;
   }
 
-  .tag-bottom {
-    left: -25px;
+  .ring-inner {
+    width: 260px;
+    height: 260px;
+  }
+
+  .topic-chip {
+    padding: 8px 11px;
+    font-size: 11px;
+  }
+
+  .chip-1 {
+    top: 8%;
+    left: 0;
+  }
+
+  .chip-2 {
+    top: 20%;
+    right: 0;
+  }
+
+  .chip-3 {
+    bottom: 20%;
+    left: 0;
+  }
+
+  .chip-4 {
+    bottom: 8%;
+    right: 0;
   }
 
   .about-section {
@@ -1402,7 +1300,7 @@ a:focus-visible {
   }
 
   .hero-actions {
-    margin-top: 55px !important;
+    margin-top: 36px;
     gap: 18px;
   }
 
@@ -1423,47 +1321,46 @@ a:focus-visible {
   }
 
   .hero-art {
-    height: 345px;
+    height: 380px;
     margin-top: 5px;
 
-    transform: scale(0.82);
-    transform-origin: center center;
+    transform: none;
   }
 
-  .orbit-one {
-    width: 350px;
-    height: 350px;
+  .ring-outer {
+    width: 320px;
+    height: 320px;
   }
 
-  .orbit-two {
-    width: 270px;
-    height: 270px;
+  .ring-inner {
+    width: 250px;
+    height: 250px;
   }
 
-  .card-main {
-    width: 310px;
-    min-height: 290px;
-    top: 30px;
+  .topic-chip {
+    padding: 8px 11px;
+    gap: 8px;
+    font-size: 11px;
   }
 
-  .card-back {
-    width: 290px;
-    top: 65px;
+  .chip-1 {
+    top: 6%;
+    left: 0;
   }
 
-  .tag-top {
-    top: 10px;
-    right: -5px;
+  .chip-2 {
+    top: 18%;
+    right: 0;
   }
 
-  .tag-bottom {
-    bottom: 5px;
-    left: -8px;
+  .chip-3 {
+    bottom: 18%;
+    left: 0;
   }
 
-  .floating-tag {
-    padding: 10px 12px;
-    font-size: 9px;
+  .chip-4 {
+    bottom: 6%;
+    right: 0;
   }
 
   .trust-strip {
@@ -1622,9 +1519,22 @@ a:focus-visible {
   }
 
   .hero-art {
-    transform: scale(0.72);
-    margin-top: -10px;
-    margin-bottom: -15px;
+    height: 360px;
+  }
+
+  .ring-outer {
+    width: 290px;
+    height: 290px;
+  }
+
+  .ring-inner {
+    width: 225px;
+    height: 225px;
+  }
+
+  .topic-chip {
+    font-size: 10px;
+    padding: 7px 9px;
   }
 
   .hero-actions {
