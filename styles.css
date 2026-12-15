@@ -1,3 +1,4 @@
+
 /* =========================================================
    APPLE — AFFILIATED PHILIPPINE PUBLIC LIBRARIES'
    E-LEARNING PLATFORM
@@ -415,7 +416,7 @@ a:focus-visible {
 }
 
 
-/* 6. HERO LOGO WITH LEARNING TOPICS
+/* 6. HERO LOGO WITH SIX LEARNING TOPICS
    ========================================================= */
 
 .hero-art {
@@ -478,6 +479,9 @@ a:focus-visible {
   display: block;
 }
 
+
+/* TOPIC CHIPS */
+
 .topic-chip {
   position: absolute;
   z-index: 3;
@@ -486,8 +490,10 @@ a:focus-visible {
   align-items: center;
   gap: 10px;
 
-  max-width: min(200px, calc(50% - 8px));
-  padding: 10px 16px;
+  width: max-content;
+  max-width: 205px;
+  min-height: 43px;
+  padding: 10px 15px;
 
   color: var(--navy);
   background: var(--white);
@@ -501,45 +507,123 @@ a:focus-visible {
 
   pointer-events: none;
 
-  animation: chip-swap 12s ease-in-out infinite;
+  opacity: 0;
+  will-change: opacity, transform;
+
+  animation: chip-float-fade 14s ease-in-out infinite;
 }
 
 .topic-chip .dot {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   flex-shrink: 0;
 
   background: var(--royal-blue);
   border-radius: 50%;
 }
 
-/* Six loosely scattered spots around the logo.
-   Chips 7 and 8 share an area with chips 1 and 4 and take turns. */
 
-.chip-1 { top: 1%;     left: 3%;   rotate: -2deg;   animation-delay: 0s; }
-.chip-7 { top: 3%;     left: 1%;   rotate: 2deg;    animation-delay: -6s; }
-.chip-2 { top: 8%;     right: 2%;  rotate: 1.5deg;  animation-delay: -2s; }
-.chip-3 { top: 15%;    left: 16%;  rotate: -1.5deg; animation-delay: -4s; }
+/* SIX SPREAD-OUT CHIP POSITIONS */
 
-.chip-4 { bottom: 2%;  right: 14%; rotate: 2deg;    animation-delay: -8s; }
-.chip-8 { bottom: 3%;  right: 10%; rotate: -2deg;   animation-delay: -2s; }
-.chip-5 { bottom: 12%; left: 1%;   rotate: -1deg;   animation-delay: -10s; }
-.chip-6 { bottom: 14%; right: 0;   rotate: 1.5deg;  animation-delay: -11s; }
+.chip-1 {
+  top: 3%;
+  left: 0;
+  rotate: -2deg;
+  animation-delay: 0s;
+}
 
-.chip-2 .dot,
-.chip-7 .dot {
+.chip-2 {
+  top: 13%;
+  right: 0;
+  rotate: 1.5deg;
+  animation-delay: -2.3s;
+}
+
+.chip-3 {
+  top: 43%;
+  left: -2%;
+  rotate: -1.5deg;
+  animation-delay: -4.6s;
+}
+
+.chip-4 {
+  bottom: 31%;
+  right: -2%;
+  rotate: 2deg;
+  animation-delay: -6.9s;
+}
+
+.chip-5 {
+  bottom: 9%;
+  left: 3%;
+  rotate: -1deg;
+  animation-delay: -9.2s;
+}
+
+.chip-6 {
+  bottom: 4%;
+  right: 1%;
+  rotate: 1.5deg;
+  animation-delay: -11.5s;
+}
+
+
+/* CHIP DOT COLORS */
+
+.chip-2 .dot {
   background: var(--gold);
 }
 
-.chip-3 .dot,
+.chip-3 .dot {
+  background: var(--teal);
+}
+
+.chip-4 .dot {
+  background: var(--violet);
+}
+
 .chip-5 .dot {
   background: var(--teal);
 }
 
-.chip-4 .dot,
 .chip-6 .dot {
-  background: var(--violet);
+  background: var(--gold);
 }
+
+
+/* STAGGERED FADE AND FLOAT ANIMATION */
+
+@keyframes chip-float-fade {
+
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+  }
+
+  10% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  35% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1);
+  }
+
+  45% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.94);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.94);
+  }
+
+}
+
+
+/* HERO DECORATIVE SPARKLES */
 
 .hero-sparkle {
   position: absolute;
@@ -547,6 +631,7 @@ a:focus-visible {
 
   color: #D4D0FF;
   font-size: 25px;
+  pointer-events: none;
 }
 
 .sparkle-1 {
@@ -558,33 +643,6 @@ a:focus-visible {
   left: 46%;
   bottom: 3%;
   font-size: 19px;
-}
-
-@keyframes chip-swap {
-  0% {
-    opacity: 0;
-    transform: translateY(12px) scale(0.9);
-  }
-
-  8% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
-  40% {
-    opacity: 1;
-    transform: translateY(-4px) scale(1);
-  }
-
-  48% {
-    opacity: 0;
-    transform: translateY(-12px) scale(0.95);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-12px) scale(0.95);
-  }
 }
 
 
@@ -1129,6 +1187,7 @@ a:focus-visible {
     margin-left: 5%;
     margin-right: 5%;
   }
+
 }
 
 
@@ -1167,54 +1226,55 @@ a:focus-visible {
     height: 260px;
   }
 
+  .hero-logo-disc {
+    width: 175px;
+  }
+
   .topic-chip {
-    max-width: calc(50% - 6px);
-    padding: 8px 11px;
-    font-size: 11px;
-    animation-name: chip-swap;
-    animation-duration: 10s;
+    max-width: 155px;
+    min-height: 40px;
+    padding: 8px 10px;
+    gap: 7px;
+    font-size: 10px;
+    animation-duration: 14s;
   }
 
-  .chip-1,
+  .chip-1 {
+    top: 2%;
+    left: 0;
+  }
+
+  .chip-2 {
+    top: 13%;
+    right: 0;
+  }
+
+  .chip-3 {
+    top: 40%;
+    left: 0;
+  }
+
+  .chip-4 {
+    bottom: 30%;
+    right: 0;
+  }
+
   .chip-5 {
-    top: 0;
-    right: auto;
-    bottom: auto;
+    bottom: 9%;
     left: 0;
   }
 
-  .chip-2,
   .chip-6 {
-    top: 6%;
+    bottom: 3%;
     right: 0;
-    bottom: auto;
-    left: auto;
-  }
-
-  .chip-3,
-  .chip-7 {
-    top: auto;
-    right: auto;
-    bottom: 6%;
-    left: 0;
-  }
-
-  .chip-4,
-  .chip-8 {
-    top: auto;
-    right: 0;
-    bottom: 0;
-    left: auto;
   }
 
   .chip-1 { animation-delay: 0s; }
-  .chip-5 { animation-delay: -5s; }
-  .chip-2 { animation-delay: -2.5s; }
-  .chip-6 { animation-delay: -7.5s; }
-  .chip-3 { animation-delay: -1.25s; }
-  .chip-7 { animation-delay: -6.25s; }
-  .chip-4 { animation-delay: -3.75s; }
-  .chip-8 { animation-delay: -8.75s; }
+  .chip-2 { animation-delay: -2.3s; }
+  .chip-3 { animation-delay: -4.6s; }
+  .chip-4 { animation-delay: -6.9s; }
+  .chip-5 { animation-delay: -9.2s; }
+  .chip-6 { animation-delay: -11.5s; }
 
   .about-section {
     gap: 35px;
@@ -1232,6 +1292,7 @@ a:focus-visible {
   .access-banner h2 {
     font-size: 29px;
   }
+
 }
 
 
@@ -1359,7 +1420,6 @@ a:focus-visible {
   .hero-art {
     height: 420px;
     margin-top: 5px;
-
     transform: none;
   }
 
@@ -1373,55 +1433,61 @@ a:focus-visible {
     height: 250px;
   }
 
+  .hero-logo-disc {
+    width: 165px;
+  }
+
   .topic-chip {
-    max-width: calc(50% - 6px);
-    padding: 8px 11px;
-    gap: 8px;
-    font-size: 11px;
-    animation-name: chip-swap;
-    animation-duration: 10s;
+    max-width: 145px;
+    min-height: 39px;
+    padding: 8px 10px;
+    gap: 7px;
+    font-size: 10px;
+    border-radius: 10px;
+    animation-duration: 14s;
   }
 
-  .chip-1,
+  .topic-chip .dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .chip-1 {
+    top: 2%;
+    left: 0;
+  }
+
+  .chip-2 {
+    top: 13%;
+    right: 0;
+  }
+
+  .chip-3 {
+    top: 40%;
+    left: 0;
+  }
+
+  .chip-4 {
+    bottom: 30%;
+    right: 0;
+  }
+
   .chip-5 {
-    top: 0;
-    right: auto;
-    bottom: auto;
+    bottom: 9%;
     left: 0;
   }
 
-  .chip-2,
   .chip-6 {
-    top: 6%;
+    bottom: 3%;
     right: 0;
-    bottom: auto;
-    left: auto;
-  }
-
-  .chip-3,
-  .chip-7 {
-    top: auto;
-    right: auto;
-    bottom: 6%;
-    left: 0;
-  }
-
-  .chip-4,
-  .chip-8 {
-    top: auto;
-    right: 0;
-    bottom: 0;
-    left: auto;
   }
 
   .chip-1 { animation-delay: 0s; }
-  .chip-5 { animation-delay: -5s; }
-  .chip-2 { animation-delay: -2.5s; }
-  .chip-6 { animation-delay: -7.5s; }
-  .chip-3 { animation-delay: -1.25s; }
-  .chip-7 { animation-delay: -6.25s; }
-  .chip-4 { animation-delay: -3.75s; }
-  .chip-8 { animation-delay: -8.75s; }
+  .chip-2 { animation-delay: -2.3s; }
+  .chip-3 { animation-delay: -4.6s; }
+  .chip-4 { animation-delay: -6.9s; }
+  .chip-5 { animation-delay: -9.2s; }
+  .chip-6 { animation-delay: -11.5s; }
 
   .trust-strip {
     min-height: auto;
@@ -1597,8 +1663,10 @@ a:focus-visible {
   }
 
   .topic-chip {
-    font-size: 10px;
-    padding: 7px 9px;
+    max-width: 125px;
+    min-height: 36px;
+    font-size: 9px;
+    padding: 7px 8px;
   }
 
   .hero-actions {
@@ -1629,26 +1697,9 @@ a:focus-visible {
     animation-iteration-count: 1 !important;
   }
 
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-
-  .chip-7,
-  .chip-8 {
-    display: none;
-  }
-
-}
-
-
-@media (prefers-reduced-motion: reduce) and (max-width: 900px) {
-
-  .chip-5,
-  .chip-6,
-  .chip-7,
-  .chip-8 {
-    display: none;
+  .topic-chip {
+    opacity: 1;
+    transform: none;
   }
 
 }
