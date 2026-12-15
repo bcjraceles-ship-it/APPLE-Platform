@@ -513,18 +513,18 @@ a:focus-visible {
   border-radius: 50%;
 }
 
-/* Six spots around the logo, three above and three below.
-   Chips 7 and 8 share a spot with chips 1 and 4 and take turns. */
+/* Six loosely scattered spots around the logo.
+   Chips 7 and 8 share an area with chips 1 and 4 and take turns. */
 
-.chip-1 { top: 0;      left: 0;   animation-delay: 0s; }
-.chip-7 { top: 0;      left: 0;   animation-delay: -6s; }
-.chip-2 { top: 6%;     right: 0;  animation-delay: -2s; }
-.chip-3 { top: 14%;    left: 6%;  animation-delay: -4s; }
+.chip-1 { top: 1%;     left: 3%;   rotate: -2deg;   animation-delay: 0s; }
+.chip-7 { top: 3%;     left: 1%;   rotate: 2deg;    animation-delay: -6s; }
+.chip-2 { top: 8%;     right: 2%;  rotate: 1.5deg;  animation-delay: -2s; }
+.chip-3 { top: 15%;    left: 16%;  rotate: -1.5deg; animation-delay: -4s; }
 
-.chip-4 { bottom: 0;   right: 0;  animation-delay: -8s; }
-.chip-8 { bottom: 0;   right: 0;  animation-delay: -2s; }
-.chip-5 { bottom: 6%;  left: 0;   animation-delay: -10s; }
-.chip-6 { bottom: 14%; right: 6%; animation-delay: -11s; }
+.chip-4 { bottom: 2%;  right: 14%; rotate: 2deg;    animation-delay: -8s; }
+.chip-8 { bottom: 3%;  right: 10%; rotate: -2deg;   animation-delay: -2s; }
+.chip-5 { bottom: 12%; left: 1%;   rotate: -1deg;   animation-delay: -10s; }
+.chip-6 { bottom: 14%; right: 0;   rotate: 1.5deg;  animation-delay: -11s; }
 
 .chip-2 .dot,
 .chip-7 .dot {
