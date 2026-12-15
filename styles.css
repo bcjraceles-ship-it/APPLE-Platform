@@ -235,7 +235,6 @@ a:focus-visible {
 .hero {
   width: 100%;
 
-  /* Fill the remaining viewport below the topline and header */
   min-height: calc(100svh - 81px);
 
   padding: 55px max(7%, calc((100% - 1200px) / 2));
@@ -338,10 +337,10 @@ a:focus-visible {
   margin: 25px 0 20px;
 
   font-family: var(--font-heading);
-  font-size: clamp(48px, 4.5vw, 68px);
+  font-size: clamp(36px, 3.8vw, 48px);
   font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -2.7px;
+  line-height: 1.15;
+  letter-spacing: -1.8px;
 }
 
 .hero h1 span {
@@ -365,7 +364,6 @@ a:focus-visible {
   flex-wrap: wrap;
   gap: 25px;
 
-  /* Keep buttons lower, overriding the inline HTML margin */
   margin-top: 90px !important;
 }
 
@@ -1220,7 +1218,7 @@ a:focus-visible {
   }
 
   .hero h1 {
-    font-size: clamp(45px, 5.2vw, 60px);
+    font-size: clamp(36px, 4.3vw, 46px);
   }
 
   .hero-art {
@@ -1260,7 +1258,7 @@ a:focus-visible {
   }
 
   .hero h1 {
-    font-size: 49px;
+    font-size: 40px;
   }
 
   .hero-description {
@@ -1393,9 +1391,9 @@ a:focus-visible {
     margin-top: 23px;
     margin-bottom: 17px;
 
-    font-size: clamp(43px, 12vw, 55px);
-    line-height: 1.12;
-    letter-spacing: -2px;
+    font-size: clamp(32px, 9vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
   }
 
   .hero-description {
@@ -1620,7 +1618,7 @@ a:focus-visible {
   }
 
   .hero h1 {
-    font-size: 40px;
+    font-size: 31px;
   }
 
   .hero-art {
