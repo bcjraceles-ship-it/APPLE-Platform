@@ -711,8 +711,28 @@ a:focus-visible {
   grid-template-columns: repeat(4, 1fr);
   align-items: center;
 
-  background: var(--white);
-  border-bottom: 1px solid var(--border);
+  color: var(--white);
+
+  background:
+    radial-gradient(
+      circle at 80% 15%,
+      rgba(137, 129, 240, 0.35),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 10% 100%,
+      rgba(0, 112, 210, 0.35),
+      transparent 35%
+    ),
+    linear-gradient(
+      120deg,
+      #002A60 0%,
+      #064A9C 52%,
+      #6258CF 100%
+    );
+
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .trust-strip > div {
@@ -723,7 +743,7 @@ a:focus-visible {
   gap: 2px;
 
   text-align: center;
-  border-right: 1px solid var(--border);
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .trust-strip > div:last-child {
@@ -731,7 +751,7 @@ a:focus-visible {
 }
 
 .trust-strip strong {
-  color: var(--navy);
+  color: rgba(255, 255, 255, 0.94);
   font-family: var(--font-heading);
   font-size: 12px;
   font-weight: 800;
@@ -739,7 +759,7 @@ a:focus-visible {
 }
 
 .trust-strip span {
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.68);
   font-size: 10px;
 }
 
@@ -1451,6 +1471,24 @@ a:focus-visible {
 
     grid-template-columns: repeat(2, 1fr);
     row-gap: 20px;
+
+    background:
+      radial-gradient(
+        circle at 80% 15%,
+        rgba(137, 129, 240, 0.35),
+        transparent 32%
+      ),
+      radial-gradient(
+        circle at 10% 100%,
+        rgba(0, 112, 210, 0.35),
+        transparent 35%
+      ),
+      linear-gradient(
+        120deg,
+        #002A60 0%,
+        #064A9C 52%,
+        #6258CF 100%
+      );
   }
 
   .trust-strip > div {
