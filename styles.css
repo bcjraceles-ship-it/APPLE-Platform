@@ -363,7 +363,8 @@ a:focus-visible {
   flex-wrap: wrap;
   gap: 25px;
 
-  margin-top: 32px;
+  /* Buttons moved further down */
+  margin-top: 90px;
 }
 
 .btn-primary {
@@ -1401,7 +1402,7 @@ a:focus-visible {
   }
 
   .hero-actions {
-    margin-top: 25px;
+    margin-top: 55px;
     gap: 18px;
   }
 
