@@ -234,7 +234,9 @@ a:focus-visible {
 
 .hero {
   width: 100%;
-  min-height: calc(100svh - 149px);
+
+  /* Fill the remaining viewport below the topline and header */
+  min-height: calc(100svh - 81px);
 
   padding: 55px max(7%, calc((100% - 1200px) / 2));
 
@@ -363,8 +365,8 @@ a:focus-visible {
   flex-wrap: wrap;
   gap: 25px;
 
-  /* Buttons moved further down */
-  margin-top: 90px;
+  /* Keep buttons lower, overriding the inline HTML margin */
+  margin-top: 90px !important;
 }
 
 .btn-primary {
@@ -1402,7 +1404,7 @@ a:focus-visible {
   }
 
   .hero-actions {
-    margin-top: 55px;
+    margin-top: 55px !important;
     gap: 18px;
   }
 
