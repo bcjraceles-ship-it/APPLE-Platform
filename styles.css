@@ -420,7 +420,7 @@ a:focus-visible {
 
 .hero-art {
   width: 100%;
-  height: 560px;
+  height: 500px;
 
   display: flex;
   align-items: center;
@@ -454,7 +454,7 @@ a:focus-visible {
 }
 
 .hero-logo-disc {
-  width: clamp(150px, 17vw, 200px);
+  width: clamp(150px, 18vw, 220px);
   aspect-ratio: 1;
 
   position: relative;
@@ -501,7 +501,7 @@ a:focus-visible {
 
   pointer-events: none;
 
-  animation: chip-scatter 12s ease-in-out infinite;
+  animation: chip-swap 12s ease-in-out infinite;
 }
 
 .topic-chip .dot {
@@ -513,17 +513,18 @@ a:focus-visible {
   border-radius: 50%;
 }
 
-/* Eight chips scattered above and below the logo */
+/* Six spots around the logo, three above and three below.
+   Chips 7 and 8 share a spot with chips 1 and 4 and take turns. */
 
 .chip-1 { top: 0;      left: 0;   animation-delay: 0s; }
-.chip-2 { top: 5%;     right: 0;  animation-delay: -6s; }
-.chip-3 { top: 15%;    left: 4%;  animation-delay: -3s; }
-.chip-4 { top: 18%;    right: 4%; animation-delay: -9s; }
+.chip-7 { top: 0;      left: 0;   animation-delay: -6s; }
+.chip-2 { top: 6%;     right: 0;  animation-delay: -2s; }
+.chip-3 { top: 14%;    left: 6%;  animation-delay: -4s; }
 
-.chip-5 { bottom: 19%; left: 4%;  animation-delay: -7.5s; }
-.chip-6 { bottom: 15%; right: 4%; animation-delay: -1.5s; }
-.chip-7 { bottom: 5%;  left: 0;   animation-delay: -10.5s; }
-.chip-8 { bottom: 0;   right: 0;  animation-delay: -4.5s; }
+.chip-4 { bottom: 0;   right: 0;  animation-delay: -8s; }
+.chip-8 { bottom: 0;   right: 0;  animation-delay: -2s; }
+.chip-5 { bottom: 6%;  left: 0;   animation-delay: -10s; }
+.chip-6 { bottom: 14%; right: 6%; animation-delay: -11s; }
 
 .chip-2 .dot,
 .chip-7 .dot {
@@ -557,33 +558,6 @@ a:focus-visible {
   left: 46%;
   bottom: 3%;
   font-size: 19px;
-}
-
-@keyframes chip-scatter {
-  0% {
-    opacity: 0;
-    transform: translateY(12px) scale(0.9);
-  }
-
-  10% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
-  70% {
-    opacity: 1;
-    transform: translateY(-4px) scale(1);
-  }
-
-  80% {
-    opacity: 0;
-    transform: translateY(-12px) scale(0.95);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-12px) scale(0.95);
-  }
 }
 
 @keyframes chip-swap {
@@ -1653,6 +1627,16 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  .chip-7,
+  .chip-8 {
+    display: none;
   }
 
 }
