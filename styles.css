@@ -523,47 +523,41 @@ a:focus-visible {
 }
 
 
-/* SIX SPREAD-OUT CHIP POSITIONS */
+/* SIX STRAIGHT CHIP POSITIONS */
 
 .chip-1 {
   top: 3%;
   left: 0;
-  rotate: -2deg;
   animation-delay: 0s;
 }
 
 .chip-2 {
   top: 13%;
   right: 0;
-  rotate: 1.5deg;
   animation-delay: -2.3s;
 }
 
 .chip-3 {
   top: 43%;
   left: -2%;
-  rotate: -1.5deg;
   animation-delay: -4.6s;
 }
 
 .chip-4 {
   bottom: 31%;
   right: -2%;
-  rotate: 2deg;
   animation-delay: -6.9s;
 }
 
 .chip-5 {
   bottom: 9%;
   left: 3%;
-  rotate: -1deg;
   animation-delay: -9.2s;
 }
 
 .chip-6 {
   bottom: 4%;
   right: 1%;
-  rotate: 1.5deg;
   animation-delay: -11.5s;
 }
 
