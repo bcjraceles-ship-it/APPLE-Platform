@@ -361,7 +361,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 25px;
+  gap: 16px;
 
   margin-top: 44px;
 }
@@ -377,20 +377,24 @@ a:focus-visible {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.17);
 }
 
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-
+.btn-hero {
   color: var(--white);
-  font-size: 13px;
-  font-weight: 700;
-
-  transition: opacity 0.2s ease;
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
 }
 
-.text-link:hover {
-  opacity: 0.75;
+.btn-hero:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--white);
+}
+
+.btn-hero-soft {
+  color: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-hero-soft:hover {
+  border-color: rgba(255, 255, 255, 0.8);
 }
 
 .hero-note {
@@ -478,10 +482,11 @@ a:focus-visible {
   position: absolute;
   z-index: 3;
 
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 10px;
 
+  max-width: min(220px, calc(50% - 8px));
   padding: 10px 16px;
 
   color: var(--navy);
@@ -490,13 +495,13 @@ a:focus-visible {
   border-radius: 12px;
   box-shadow: 0 12px 30px rgba(5, 20, 70, 0.25);
 
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  white-space: nowrap;
+  line-height: 1.35;
 
   pointer-events: none;
 
-  animation: chip-cycle 12s ease-in-out infinite;
+  animation: chip-cycle 10s ease-in-out infinite;
 }
 
 .topic-chip .dot {
@@ -508,14 +513,40 @@ a:focus-visible {
   border-radius: 50%;
 }
 
-.chip-1 { top: 10%;    left: 3%;   animation-delay: 0s; }
-.chip-2 { top: 5%;     right: 2%;  animation-delay: -6s; }
-.chip-3 { top: 32%;    left: 0;    animation-delay: -3s; }
-.chip-4 { top: 36%;    right: 0;   animation-delay: -9s; }
-.chip-5 { bottom: 13%; left: 2%;   animation-delay: -7.5s; }
-.chip-6 { bottom: 8%;  right: 4%;  animation-delay: -1.5s; }
-.chip-7 { bottom: 30%; right: 0;   animation-delay: -10.5s; }
-.chip-8 { bottom: 30%; left: 0;    animation-delay: -4.5s; }
+/* Each corner holds two chips that take turns appearing */
+
+.chip-1,
+.chip-5 {
+  top: 3%;
+  left: 0;
+}
+
+.chip-2,
+.chip-6 {
+  top: 8%;
+  right: 0;
+}
+
+.chip-3,
+.chip-7 {
+  bottom: 8%;
+  left: 0;
+}
+
+.chip-4,
+.chip-8 {
+  bottom: 3%;
+  right: 0;
+}
+
+.chip-1 { animation-delay: 0s; }
+.chip-5 { animation-delay: -5s; }
+.chip-2 { animation-delay: -2.5s; }
+.chip-6 { animation-delay: -7.5s; }
+.chip-3 { animation-delay: -1.25s; }
+.chip-7 { animation-delay: -6.25s; }
+.chip-4 { animation-delay: -3.75s; }
+.chip-8 { animation-delay: -8.75s; }
 
 .chip-2 .dot,
 .chip-7 .dot {
@@ -1144,7 +1175,7 @@ a:focus-visible {
   }
 
   .hero-art {
-    height: 400px;
+    height: 440px;
     transform: none;
   }
 
@@ -1159,18 +1190,42 @@ a:focus-visible {
   }
 
   .topic-chip {
+    max-width: calc(50% - 6px);
     padding: 8px 11px;
     font-size: 11px;
   }
 
-  .chip-1 { top: 2%;     right: auto; bottom: auto; left: 0; }
-  .chip-2 { top: 10%;    right: 0;    bottom: auto; left: auto; }
-  .chip-7 { top: 22%;    right: auto; bottom: auto; left: 0; }
-  .chip-4 { top: 22%;    right: 0;    bottom: auto; left: auto; }
-  .chip-8 { top: auto;   right: auto; bottom: 22%;  left: 0; }
-  .chip-3 { top: auto;   right: 0;    bottom: 22%;  left: auto; }
-  .chip-5 { top: auto;   right: auto; bottom: 2%;   left: 0; }
-  .chip-6 { top: auto;   right: 0;    bottom: 10%;  left: auto; }
+  .chip-1,
+  .chip-5 {
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: 0;
+  }
+
+  .chip-2,
+  .chip-6 {
+    top: 6%;
+    right: 0;
+    bottom: auto;
+    left: auto;
+  }
+
+  .chip-3,
+  .chip-7 {
+    top: auto;
+    right: auto;
+    bottom: 6%;
+    left: 0;
+  }
+
+  .chip-4,
+  .chip-8 {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: auto;
+  }
 
   .about-section {
     gap: 35px;
@@ -1297,7 +1352,7 @@ a:focus-visible {
 
   .hero-actions {
     margin-top: 36px;
-    gap: 18px;
+    gap: 12px;
   }
 
   .btn {
@@ -1307,17 +1362,13 @@ a:focus-visible {
     font-size: 11px;
   }
 
-  .text-link {
-    font-size: 11px;
-  }
-
   .hero-note {
     margin-top: 25px;
     font-size: 10px;
   }
 
   .hero-art {
-    height: 380px;
+    height: 420px;
     margin-top: 5px;
 
     transform: none;
@@ -1334,19 +1385,43 @@ a:focus-visible {
   }
 
   .topic-chip {
+    max-width: calc(50% - 6px);
     padding: 8px 11px;
     gap: 8px;
     font-size: 11px;
   }
 
-  .chip-1 { top: 2%;     right: auto; bottom: auto; left: 0; }
-  .chip-2 { top: 10%;    right: 0;    bottom: auto; left: auto; }
-  .chip-7 { top: 22%;    right: auto; bottom: auto; left: 0; }
-  .chip-4 { top: 22%;    right: 0;    bottom: auto; left: auto; }
-  .chip-8 { top: auto;   right: auto; bottom: 22%;  left: 0; }
-  .chip-3 { top: auto;   right: 0;    bottom: 22%;  left: auto; }
-  .chip-5 { top: auto;   right: auto; bottom: 2%;   left: 0; }
-  .chip-6 { top: auto;   right: 0;    bottom: 10%;  left: auto; }
+  .chip-1,
+  .chip-5 {
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: 0;
+  }
+
+  .chip-2,
+  .chip-6 {
+    top: 6%;
+    right: 0;
+    bottom: auto;
+    left: auto;
+  }
+
+  .chip-3,
+  .chip-7 {
+    top: auto;
+    right: auto;
+    bottom: 6%;
+    left: 0;
+  }
+
+  .chip-4,
+  .chip-8 {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: auto;
+  }
 
   .trust-strip {
     min-height: auto;
@@ -1504,7 +1579,7 @@ a:focus-visible {
   }
 
   .hero-art {
-    height: 360px;
+    height: 400px;
   }
 
   .ring-outer {
@@ -1527,11 +1602,7 @@ a:focus-visible {
   }
 
   .hero-actions {
-    gap: 13px;
-  }
-
-  .text-link {
-    font-size: 10px;
+    gap: 10px;
   }
 
   .section-heading h2 {
@@ -1556,6 +1627,13 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .chip-5,
+  .chip-6,
+  .chip-7,
+  .chip-8 {
+    display: none;
   }
 
 }
